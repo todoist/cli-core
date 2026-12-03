@@ -6,8 +6,8 @@ export type ConfirmationErrorCode = 'CONFIRMATION_REQUIRED'
 
 /**
  * The flags that decide whether a destructive command runs, previews or
- * refuses. `quiet` is the CLI's own script mode (`--quiet`), which the
- * caller reads from its global args store.
+ * refuses. `quiet` is the CLI's own `--quiet`, which the caller reads from
+ * its global args store.
  */
 export type ConfirmationOptions = {
     yes?: boolean
@@ -34,12 +34,14 @@ export type ConfirmationPreview = {
 }
 
 /**
- * Refuse a destructive command that would print a preview to a script.
+ * Refuse a destructive command that would print a preview where its result
+ * belongs.
  *
- * Under `--json` or `--quiet`, a script would read a plain-text preview as if
- * it were the result, so a missing `--yes` (without `--dry-run`) throws
- * `CONFIRMATION_REQUIRED` instead. Call it before any API request, so a
- * refused run sends nothing.
+ * Under `--json` the output is parsed, and under `--quiet` it is only the
+ * bare result, so a preview printed in its place would be read as the
+ * result. A missing `--yes` there throws `CONFIRMATION_REQUIRED` instead.
+ * `--dry-run` asks for the preview, so it passes. Call this before any API
+ * request, so a refused run sends nothing.
  */
 export function requireConfirmation(
     options: ConfirmationOptions,
@@ -60,7 +62,8 @@ export function requireConfirmation(
  * returns without writing:
  *
  * - `--dry-run --json`: one `{ status: "preview", command, messages }` object
- * - `--dry-run` (with or without `--yes`): the {@link printDryRun} preview
+ * - `--dry-run` (with or without `--yes` or `--quiet`): the
+ *   {@link printDryRun} preview
  * - no `--yes`: the summary, the notes and `Use --yes to confirm.`
  *
  * Under `--json` or `--quiet` without `--yes` it throws, as

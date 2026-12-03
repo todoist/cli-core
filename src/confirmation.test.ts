@@ -39,6 +39,7 @@ describe('requireConfirmation', () => {
         ['--json --yes', { json: true, yes: true }],
         ['--json --dry-run', { json: true, dryRun: true }],
         ['--quiet --yes', { quiet: true, yes: true }],
+        ['--quiet --dry-run', { quiet: true, dryRun: true }],
         ['human output without --yes', {}],
     ])('lets %s through', (_flags, options) => {
         expect(() => requireConfirmation(options, { command: COMMAND })).not.toThrow()
@@ -94,6 +95,18 @@ describe('previewUnlessConfirmed', () => {
         const spy = captureConsole()
 
         expect(previewUnlessConfirmed({ dryRun: true, yes: true }, preview)).toBe(true)
+        expect(lines(spy)).toEqual([
+            '[dry-run] Would delete project:',
+            '  Project: Inbox',
+            '  ID: 6X7rM8997g3RQmvh',
+            'Run without --dry-run to execute.',
+        ])
+    })
+
+    it('with --quiet --dry-run prints the dry-run preview it was asked for', () => {
+        const spy = captureConsole()
+
+        expect(previewUnlessConfirmed({ dryRun: true, quiet: true }, preview)).toBe(true)
         expect(lines(spy)).toEqual([
             '[dry-run] Would delete project:',
             '  Project: Inbox',
