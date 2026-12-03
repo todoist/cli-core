@@ -228,8 +228,7 @@ helpers, not suites.
 ## Testing
 
 - **Runner:** vitest. `npm test` (one-shot: the package's own tests, which
-  publishing runs, plus the packed-tarball check in
-  `.agents/scripts/package-contents.test.ts`), `npm run test:watch`.
+  publishing runs), `npm run test:watch`.
   `npm run test:agents` runs the agent tooling's tests in `.agents/scripts/`;
   CI runs them on every pull request.
 - **Location:** colocated `*.test.ts` next to the module under test.

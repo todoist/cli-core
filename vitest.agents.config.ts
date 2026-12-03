@@ -1,4 +1,4 @@
-import { configDefaults, defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config'
 import { clearGitEnv } from './.agents/scripts/lib/git.ts'
 
 // The agent tooling's tests: `npm run test:agents`. They test the hooks, the guard and verify, none
@@ -13,7 +13,5 @@ clearGitEnv()
 export default defineConfig({
     test: {
         include: ['.agents/scripts/**/*.test.ts'],
-        // Checks what the published package contains, so `npm test` runs it (vitest.config.ts).
-        exclude: [...configDefaults.exclude, '.agents/scripts/package-contents.test.ts'],
     },
 })

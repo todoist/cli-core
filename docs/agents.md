@@ -143,7 +143,7 @@ Your part: answer the decision questions, and read the evidence report, especial
 - `.agents/scripts/` holds scripts and their tests, next to the skills and review checks. It never ships: `package.json#files` lists only `dist`, `templates` and `CHANGELOG.md`, and `.agents/scripts/package-contents.test.ts` checks the packed tarball.
 - Skills live in `.agents/skills/`, where Codex reads them. Claude Code reads them through the symlinks in `.claude/skills/`; a test keeps the two in step.
 - The tooling runs straight from TypeScript with Node's type stripping, so it only uses erasable syntax (`.agents/scripts/tsconfig.json` enforces this). `npm run type-check` covers it, and `npm run check` lints it.
-- Their tests run apart from the package's. `npm test` runs what ships, plus `.agents/scripts/package-contents.test.ts`, which checks the packed tarball, and publishing runs it (`prepublishOnly`), so a slow tooling test can never hold up a release. `npm run test:agents` (`vitest.agents.config.ts`) runs the tooling's tests: CI runs it on every pull request, and `npm run verify` when something they read changed.
+- Their tests run apart from the package's. `npm test` runs only what ships, and publishing runs it (`prepublishOnly`), so a slow tooling test can never hold up a release. `npm run test:agents` (`vitest.agents.config.ts`) runs the tooling's tests: CI runs it on every pull request, and `npm run verify` when something they read changed.
 - The tooling's tests copy the tools into throwaway git repositories and never touch your checkout. Both vitest configs clear the variables git exports to hooks, since tests in both suites run git and `npm test` runs inside `pre-push`.
 
 ## Releases
