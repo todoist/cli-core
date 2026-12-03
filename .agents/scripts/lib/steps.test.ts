@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -141,7 +141,7 @@ describe('verify covers CI', () => {
     })
 
     it('runs the build and the tests with CI=true, as GitHub Actions does', () => {
-        for (const name of ['build', 'tests']) {
+        for (const name of ['build', 'tests', 'tests:agents']) {
             const step = VERIFY_STEPS.find((candidate) => candidate.name === name)
             expect(step?.env, name).toEqual({ CI: 'true' })
         }
@@ -151,6 +151,24 @@ describe('verify covers CI', () => {
         const env: NodeJS.ProcessEnv = { GH_TOKEN: 'real-token', DISPLAY: ':0', PATH: '/bin' }
         expect(removeLocalOnlyEnv(env)).toEqual(['GH_TOKEN', 'DISPLAY'])
         expect(env).toEqual({ PATH: '/bin' })
+    })
+
+    it('runs the agent tooling tests with their own config, after the package tests', () => {
+        const step = VERIFY_STEPS.find((candidate) => candidate.name === 'tests:agents')
+        expect(step?.args).toEqual(['run', '--config', 'vitest.agents.config.ts'])
+        expect(step?.onlyWhenChanged).toContain('vitest.agents.config.ts')
+        expect(step?.waitFor).toEqual(['tests'])
+    })
+
+    it('runs the agent tooling tests only for paths that exist', () => {
+        const step = VERIFY_STEPS.find((candidate) => candidate.name === 'tests:agents')
+        const paths = step?.onlyWhenChanged ?? []
+        expect(paths.length).toBeGreaterThan(0)
+        // hook-wiring.test.ts checks .cursor/ holds no hooks file, so adding one runs the tests.
+        const missing = paths.filter(
+            (path) => path !== '.cursor/' && !existsSync(join(REPO_ROOT, path)),
+        )
+        expect(missing).toEqual([])
     })
 
     it('starts the tests only once the build has written dist/', () => {

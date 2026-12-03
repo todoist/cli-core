@@ -40,7 +40,8 @@ npm run dev         # watch mode
 npm run type-check  # tsc --noEmit for src/ and the agent tooling (.agents/scripts)
 npm run check       # oxlint + oxfmt --check
 npm run fix         # oxlint --fix + oxfmt
-npm test            # vitest run
+npm test            # vitest run: the package's own tests, which publishing runs
+npm run test:agents # the agent tooling's tests (.agents/scripts), for changes to the tooling
 npm run verify      # every check CI runs (lint, format, types, build, tests)
 ```
 

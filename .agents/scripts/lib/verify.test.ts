@@ -18,10 +18,11 @@ const pass = (name: string, extra: Partial<Step> = {}): Step => ({
     args: ['-c', `echo ${name} ok`],
     ...extra,
 })
-const fail = (name: string): Step => ({
+const fail = (name: string, extra: Partial<Step> = {}): Step => ({
     name,
     command: 'sh',
     args: ['-c', 'i=1; while [ $i -le 40 ]; do echo "line $i"; i=$((i + 1)); done; exit 3'],
+    ...extra,
 })
 
 const verify = (steps: Step[], options: { base?: string | null } = {}) =>
@@ -164,6 +165,69 @@ describe('a code change', () => {
         await verify([pass('lint')])
         expect(existsSync(join(stateDir(repo.dir), 'logs/lint.log'))).toBe(true)
         expect(readVerified(repo.dir)?.fingerprint).toBe(codeFingerprint(snapshot(repo.dir)))
+    })
+})
+
+describe('a step that runs only when what it reads changed', () => {
+    const tools = (extra: Partial<Step> = {}) =>
+        fail('tools', { onlyWhenChanged: ['.agents/', 'tools.config.ts'], ...extra })
+
+    it('is skipped, and counts as passed, when nothing it reads changed', async () => {
+        repo.write('src/a.ts', 'export const a = 2\n')
+        expect(await verify([pass('lint'), tools()])).toEqual({ ok: true, recorded: true })
+        expect(lines).toContain(
+            '- tools skipped: nothing it reads changed since main; CI runs it on every pull request',
+        )
+        expect(lines.some((line) => line.startsWith('✗ tools'))).toBe(false)
+    })
+
+    it('runs when a path it reads changed', async () => {
+        repo.write('src/a.ts', 'export const a = 2\n')
+        repo.write('.agents/scripts/tool.ts', 'export const tool = 1\n')
+        expect(await verify([pass('lint'), tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('runs when a file it reads by name changed', async () => {
+        repo.write('tools.config.ts', 'export default {}\n')
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('still runs the steps that wait for it or run after it', async () => {
+        repo.write('src/a.ts', 'export const a = 2\n')
+        const steps = [
+            tools(),
+            pass('after-tools', { after: 'tools' }),
+            pass('waits-for-tools', { waitFor: ['tools'] }),
+        ]
+        expect(await verify(steps)).toEqual({ ok: true, recorded: true })
+        expect(lines.some((line) => line.startsWith('✓ after-tools'))).toBe(true)
+        expect(lines.some((line) => line.startsWith('✓ waits-for-tools'))).toBe(true)
+    })
+
+    it('runs when nothing changed, since verify then checks the whole tree', async () => {
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines[0]).toBe('No changes since main; checking the tree anyway.')
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('runs when a file was deleted, since the agent docs may name it', async () => {
+        rmSync(join(repo.dir, 'src/a.ts'))
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('runs when a file was renamed, since the agent docs may name the old path', async () => {
+        repo.git(['mv', 'src/a.ts', 'src/renamed.ts'])
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('runs without a default branch, when there is nothing to compare with', async () => {
+        repo.write('src/a.ts', 'export const a = 2\n')
+        expect(await verify([tools()], { base: null })).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
     })
 })
 

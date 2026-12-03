@@ -39,6 +39,7 @@
         "fix": "oxlint src .agents/scripts --fix && oxfmt",
         "test": "vitest run --passWithNoTests",
         "test:watch": "vitest",
+        "test:agents": "vitest run --config vitest.agents.config.ts",
         "verify": "node .agents/scripts/verify.ts",
         "review:worktree": "node .agents/scripts/review-worktree.ts",
         "prepublishOnly": "npm run build && npm test",

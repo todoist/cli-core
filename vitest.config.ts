@@ -12,8 +12,9 @@ export default defineConfig({
     test: {
         globals: true,
         root: 'src',
-        // The agent tooling's tests live outside `root`, next to the tooling.
-        include: ['**/*.test.ts', '../.agents/scripts/**/*.test.ts'],
+        // The package's own tests, which publishing runs (`prepublishOnly`). The agent tooling's
+        // tests run with `npm run test:agents` (vitest.agents.config.ts).
+        include: ['**/*.test.ts'],
         restoreMocks: true,
     },
 })
