@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { git } from './lib/git.ts'
 import { readJson } from './lib/state.ts'
 import { REPO_ROOT } from './lib/test-repo.ts'
-import { AGENT_DOCS, TEST_HELPER_DIRS } from './lib/tree.ts'
+import { AGENT_DOCS, TEST_HELPER_PATHS } from './lib/tree.ts'
 
 const SKILLS_DIR = join(REPO_ROOT, '.agents/skills')
 const skills = readdirSync(SKILLS_DIR).filter((name) => !name.startsWith('.'))
@@ -144,7 +144,7 @@ it('names only test helpers that src/test-support/ or src/testing/ export', asyn
     const skill = readFileSync(join(SKILLS_DIR, 'write-tests/SKILL.md'), 'utf8')
     const section = skill.split('## Helpers')[1]?.split('\n## ')[0] ?? ''
     const named = [...section.matchAll(/`(\w+)`/g)].map((match) => match[1] ?? '')
-    const modules = TEST_HELPER_DIRS.flatMap((dir) =>
+    const modules = TEST_HELPER_PATHS.flatMap((dir) =>
         readdirSync(join(REPO_ROOT, dir))
             .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
             .map((file) => join(REPO_ROOT, dir, file)),
