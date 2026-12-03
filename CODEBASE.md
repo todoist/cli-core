@@ -56,14 +56,14 @@ that needs them (`commander`, `marked`, `marked-terminal-renderer`,
 Each subpath is an independent entry point so JSON-only consumers don't pay for
 markdown/OAuth transitive installs.
 
-| Subpath                        | Provides                                                                                                                                                                                   | Optional peers needed                                   |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| `.` (root)                     | `CliError`, config I/O, data/state dirs, JSON/NDJSON + `emitView`, `printEmpty`, spinner, stdin reader, terminal detection, global-args parser, command-token scan, usage-tracking headers | — (chalk/yocto bundled)                                 |
-| `@todoist/cli-core/auth`       | OAuth runtime, the `attach*Command` registrars, providers, keyring `TokenStore`, refresh, the `TokenStore`/`AuthProvider` contracts                                                        | `commander`, `oauth4webapi`, `open`, `@napi-rs/keyring` |
-| `@todoist/cli-core/commands`   | `registerChangelogCommand`, `registerUpdateCommand` + semver helpers                                                                                                                       | `commander`                                             |
-| `@todoist/cli-core/extensions` | `createExtensionManager`, `registerExtension*` registrars, `createExtension` scaffolding, doctor helpers                                                                                   | `commander`, `zod`                                      |
-| `@todoist/cli-core/markdown`   | `preloadMarkdown`, `renderMarkdown`                                                                                                                                                        | `marked`, `marked-terminal-renderer`                    |
-| `@todoist/cli-core/testing`    | `describeEmptyMachineOutput`, `createTestProgram`, console captures, `mockStdin`, account fixtures, extension fixtures                                                                     | `vitest`, `commander`                                   |
+| Subpath                        | Provides                                                                                                                                                                                                                     | Optional peers needed                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `.` (root)                     | `CliError`, config I/O, data/state dirs, JSON/NDJSON + `emitView`, `printEmpty`, `--yes`/`--dry-run` confirmation, spinner, stdin reader, terminal detection, global-args parser, command-token scan, usage-tracking headers | — (chalk/yocto bundled)                                 |
+| `@todoist/cli-core/auth`       | OAuth runtime, the `attach*Command` registrars, providers, keyring `TokenStore`, refresh, the `TokenStore`/`AuthProvider` contracts                                                                                          | `commander`, `oauth4webapi`, `open`, `@napi-rs/keyring` |
+| `@todoist/cli-core/commands`   | `registerChangelogCommand`, `registerUpdateCommand` + semver helpers                                                                                                                                                         | `commander`                                             |
+| `@todoist/cli-core/extensions` | `createExtensionManager`, `registerExtension*` registrars, `createExtension` scaffolding, doctor helpers                                                                                                                     | `commander`, `zod`                                      |
+| `@todoist/cli-core/markdown`   | `preloadMarkdown`, `renderMarkdown`                                                                                                                                                                                          | `marked`, `marked-terminal-renderer`                    |
+| `@todoist/cli-core/testing`    | `describeEmptyMachineOutput`, `createTestProgram`, console captures, `mockStdin`, account fixtures, extension fixtures                                                                                                       | `vitest`, `commander`                                   |
 
 The public surface = every re-export through these entry barrels. `tsc --noEmit`
 validates the re-exports; there is no separate runtime pinning test (per AGENTS.md).
@@ -75,6 +75,7 @@ src/
 ├─ index.ts               # Root barrel (the `.` export)
 ├─ errors.ts              # CliError<TCode> + CliErrorCode aggregator + getErrorMessage
 ├─ config.ts              # XDG config I/O; CoreConfig / UpdateChannel / ConfigErrorCode
+├─ confirmation.ts        # requireConfirmation / previewUnlessConfirmed / printDryRun (--yes, --dry-run)
 ├─ paths.ts               # getDataDir / getStateDir (XDG data + state, Windows LOCALAPPDATA)
 ├─ command-token.ts       # findCommandToken / needsExtensionLookup (argv scan before commander)
 ├─ json.ts                # formatJson / formatNdjson (throw on non-serializable)
