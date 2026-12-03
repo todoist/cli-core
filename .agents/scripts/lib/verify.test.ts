@@ -206,6 +206,24 @@ describe('a step that runs only when what it reads changed', () => {
         expect(lines.some((line) => line.startsWith('✓ waits-for-tools'))).toBe(true)
     })
 
+    it('runs when nothing changed, since verify then checks the whole tree', async () => {
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines[0]).toBe('No changes since main; checking the tree anyway.')
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('runs when a file was deleted, since the agent docs may name it', async () => {
+        rmSync(join(repo.dir, 'src/a.ts'))
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
+    it('runs when a file was renamed, since the agent docs may name the old path', async () => {
+        repo.git(['mv', 'src/a.ts', 'src/renamed.ts'])
+        expect(await verify([tools()])).toEqual({ ok: false, recorded: false })
+        expect(lines.some((line) => line.startsWith('✗ tools (exit 3'))).toBe(true)
+    })
+
     it('runs without a default branch, when there is nothing to compare with', async () => {
         repo.write('src/a.ts', 'export const a = 2\n')
         expect(await verify([tools()], { base: null })).toEqual({ ok: false, recorded: false })

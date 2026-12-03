@@ -48,7 +48,7 @@ that needs them (`commander`, `marked`, `marked-terminal-renderer`,
 ├─ vitest.config.ts       # { globals, root: 'src', include: ['**/*.test.ts'] } (npm test)
 ├─ vitest.agents.config.ts # .agents/scripts tests (npm run test:agents)
 ├─ lefthook.yml           # Git hooks: branch guard; pre-commit lint, format, types;
-│                         # pre-push tests
+│                         # pre-push npm test
 └─ release.config.js      # semantic-release config
 ```
 
@@ -230,7 +230,8 @@ helpers, not suites.
 - **Runner:** vitest. `npm test` (one-shot: the package's own tests, which
   publishing runs), `npm run test:watch`.
   `npm run test:agents` runs the agent tooling's tests in `.agents/scripts/`;
-  CI runs them on every pull request.
+  CI runs them on every pull request and every push to `main` and `next`, and
+  `npm run verify` when something they read changed.
 - **Location:** colocated `*.test.ts` next to the module under test.
 - **Account suites:** import fixtures + `buildTokenStore` / `buildSingleEntryStore`
   from `testing/accounts.js` and the spy/scaffold helpers from
@@ -265,7 +266,9 @@ helpers, not suites.
   `prepare` script. `pre-commit` refuses commits on `main`, then lints and
   formats staged files and runs the type check; `commit-msg` repeats the
   branch rule for empty commits; `pre-push` refuses pushes to `main`, then
-  runs the tests. See `docs/agents.md`.
+  runs `npm test`, the package's tests only (the agent tooling's tests run in
+  CI, and in `npm run verify` when something they read changed). See
+  `docs/agents.md`.
 
 ## Conventions (quick)
 

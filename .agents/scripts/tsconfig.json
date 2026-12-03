@@ -10,7 +10,7 @@
         "allowImportingTsExtensions": true,
         "erasableSyntaxOnly": true,
         "lib": ["es2023"],
-        "types": ["node", "vitest/globals"]
+        "types": ["node"]
     },
     "include": ["."]
 }

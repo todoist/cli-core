@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { createWriteStream, mkdirSync, readFileSync } from 'node:fs'
+import { createWriteStream, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { cleanGitEnv, git } from './git.ts'
 import { clearVerified, readVerified, safeName, stateDir, writeVerified } from './state.ts'
@@ -21,8 +21,9 @@ export type Step = {
     /** Starts only after these steps have finished, passed or not: they share files on disk. */
     waitFor?: string[]
     /**
-     * Runs only when a path changed since the base starts with one of these. CI runs the step on
-     * every pull request regardless.
+     * Runs only when a path changed since the base starts with one of these, or a file was deleted
+     * or renamed (the agent docs may name it). With nothing changed it runs, as every step does. CI
+     * runs the step on every pull request regardless.
      */
     onlyWhenChanged?: string[]
     env?: Record<string, string>
@@ -111,9 +112,12 @@ function logDirFor(root: string): string {
 }
 
 /** Whether a step with `onlyWhenChanged` has nothing to read in these changes. */
-function nothingToRead(step: Step, changes: string[] | undefined): boolean {
+function nothingToRead(root: string, step: Step, changes: string[] | undefined): boolean {
     const prefixes = step.onlyWhenChanged
-    if (!prefixes || changes === undefined) return false
+    // With nothing changed, verify checks the whole tree, so every step runs.
+    if (!prefixes || changes === undefined || changes.length === 0) return false
+    // A path gone from disk was deleted or renamed, and the agent docs may name it.
+    if (changes.some((path) => !existsSync(join(root, path)))) return false
     return !changes.some((path) => prefixes.some((prefix) => path.startsWith(prefix)))
 }
 
@@ -129,7 +133,7 @@ async function runSteps(
         const existing = results.get(step.name)
         if (existing) return existing
         // A skipped step counts as passed, so the steps after it still run.
-        if (nothingToRead(step, since.changes)) {
+        if (nothingToRead(root, step, since.changes)) {
             out(
                 `- ${step.name} skipped: nothing it reads changed since ${since.baseName}; CI runs it on every pull request`,
             )

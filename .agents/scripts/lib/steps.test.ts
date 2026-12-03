@@ -1,11 +1,11 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { writeJson } from './state.ts'
 import { CI_EQUIVALENTS, preflight, removeLocalOnlyEnv, VERIFY_STEPS } from './steps.ts'
 import { REPO_ROOT } from './test-repo.ts'
-import { AGENT_DOCS, CHECKED_WORKFLOWS } from './tree.ts'
+import { CHECKED_WORKFLOWS } from './tree.ts'
 
 const WORKFLOWS_DIR = join(REPO_ROOT, '.github/workflows')
 const readWorkflow = (name: string) => readFileSync(join(WORKFLOWS_DIR, name), 'utf8')
@@ -153,19 +153,22 @@ describe('verify covers CI', () => {
         expect(env).toEqual({ PATH: '/bin' })
     })
 
-    it('runs the agent tooling tests when their own files, config or the agent docs change', () => {
+    it('runs the agent tooling tests with their own config, after the package tests', () => {
         const step = VERIFY_STEPS.find((candidate) => candidate.name === 'tests:agents')
         expect(step?.args).toEqual(['run', '--config', 'vitest.agents.config.ts'])
+        expect(step?.onlyWhenChanged).toContain('vitest.agents.config.ts')
         expect(step?.waitFor).toEqual(['tests'])
-        expect(step?.onlyWhenChanged).toEqual(
-            expect.arrayContaining([
-                '.agents/',
-                'vitest.agents.config.ts',
-                '.github/workflows/',
-                'package.json',
-                ...AGENT_DOCS,
-            ]),
+    })
+
+    it('runs the agent tooling tests only for paths that exist', () => {
+        const step = VERIFY_STEPS.find((candidate) => candidate.name === 'tests:agents')
+        const paths = step?.onlyWhenChanged ?? []
+        expect(paths.length).toBeGreaterThan(0)
+        // hook-wiring.test.ts checks .cursor/ holds no hooks file, so adding one runs the tests.
+        const missing = paths.filter(
+            (path) => path !== '.cursor/' && !existsSync(join(REPO_ROOT, path)),
         )
+        expect(missing).toEqual([])
     })
 
     it('starts the tests only once the build has written dist/', () => {

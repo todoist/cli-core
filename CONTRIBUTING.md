@@ -6,13 +6,14 @@
 npm install
 ```
 
-This installs dependencies and registers lefthook git hooks through the `prepare` script: commits and pushes to `main` are refused, pre-commit lints, formats and type-checks, pre-push runs the tests.
+This installs dependencies and registers lefthook git hooks through the `prepare` script: commits and pushes to `main` are refused, pre-commit lints, formats and type-checks, pre-push runs `npm test`, the package's tests only. The agent tooling's tests run in CI, and in `npm run verify` when something they read changed.
 
 ## Scripts
 
 - `npm run build` — compile TypeScript to `dist/`
 - `npm run dev` — watch-mode build
-- `npm test` — run vitest
+- `npm test`: run the package's tests, which publishing also runs
+- `npm run test:agents`: run the agent tooling's tests (`.agents/scripts`), for changes to the tooling
 - `npm run type-check` — typecheck without emit
 - `npm run check` — oxlint + oxfmt --check
 - `npm run fix` — oxlint --fix + oxfmt

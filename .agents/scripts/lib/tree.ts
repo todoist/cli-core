@@ -46,6 +46,9 @@ export const CHECKED_WORKFLOWS = ['.github/workflows/lint.yml', '.github/workflo
 /** Agent instructions outside .agents/. instructions.test.ts checks every reference in them. */
 export const AGENT_DOCS = new Set(['AGENTS.md', 'CODEBASE.md', 'docs/agents.md'])
 
+/** Where the test helpers the write-tests skill names live. instructions.test.ts imports them. */
+export const TEST_HELPER_DIRS = ['src/test-support/', 'src/testing/']
+
 /** The kind of file, as far as local checks are concerned. */
 export type FileKind = 'docs' | 'unchecked' | 'code'
 
