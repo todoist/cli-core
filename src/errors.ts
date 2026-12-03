@@ -1,6 +1,7 @@
 import type { AuthErrorCode } from './auth/errors.js'
 import type { CommandErrorCode } from './commands/errors.js'
 import type { ConfigErrorCode } from './config.js'
+import type { ConfirmationErrorCode } from './confirmation.js'
 import type { ExtensionErrorCode } from './extensions/errors.js'
 import type { StdinErrorCode } from './stdin.js'
 
@@ -26,6 +27,7 @@ export type CliErrorCode =
     | AuthErrorCode
     | CommandErrorCode
     | ConfigErrorCode
+    | ConfirmationErrorCode
     | ExtensionErrorCode
     | StdinErrorCode
 

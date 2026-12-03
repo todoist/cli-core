@@ -17,6 +17,12 @@ export type {
     UpdateChannel,
     WriteConfigOptions,
 } from './config.js'
+export { previewUnlessConfirmed, printDryRun, requireConfirmation } from './confirmation.js'
+export type {
+    ConfirmationErrorCode,
+    ConfirmationOptions,
+    ConfirmationPreview,
+} from './confirmation.js'
 export { printEmpty } from './empty.js'
 export { CliError, getErrorMessage } from './errors.js'
 export type { CliErrorCode, CliErrorOptions, ErrorType } from './errors.js'
