@@ -1,3 +1,9 @@
+## [2.1.0](https://github.com/todoist/cli-core/compare/v2.0.3...v2.1.0) (2026-12-03)
+
+### Features
+
+* add requireConfirmation, previewUnlessConfirmed and printDryRun ([#198](https://github.com/todoist/cli-core/issues/198)) ([368d0c2](https://github.com/todoist/cli-core/commit/368d0c28a2bf2c7fa0106af10cf4aba4fea98890))
+
 ## [2.0.3](https://github.com/todoist/cli-core/compare/v2.0.2...v2.0.3) (2026-11-26)
 
 ### Bug Fixes
