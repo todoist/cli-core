@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { readJson } from './state.ts'
 import { listSome } from './text.ts'
+import { AGENT_DOCS } from './tree.ts'
 import type { Step } from './verify.ts'
 
 const bin = (tool: string) => `node_modules/.bin/${tool}`
@@ -26,6 +27,33 @@ export const VERIFY_STEPS: Step[] = [
         env: CI_ENV,
         waitFor: ['build'],
     },
+    // The agent tooling's tests, for changes to the tooling and to what it reads: its own files and
+    // config, the hook configs, the agent docs and the test helpers they name, the workflows and
+    // package.json scripts verify mirrors, and the lefthook the hook tests install from the lockfile.
+    // They start once the package's tests have finished: run side by side, the two vitest pools
+    // slow each other down enough for the hook tests to time out.
+    {
+        name: 'tests:agents',
+        command: bin('vitest'),
+        args: ['run', '--config', 'vitest.agents.config.ts'],
+        env: CI_ENV,
+        waitFor: ['tests'],
+        onlyWhenChanged: [
+            '.agents/',
+            'vitest.agents.config.ts',
+            ...AGENT_DOCS,
+            '.claude/',
+            '.codex/',
+            // hook-wiring.test.ts checks that no Cursor hooks file appears.
+            '.cursor/',
+            'lefthook.yml',
+            '.github/workflows/',
+            'package.json',
+            'package-lock.json',
+            'src/testing/',
+            'src/test-support/',
+        ],
+    },
 ]
 
 /**
@@ -39,6 +67,7 @@ export const CI_EQUIVALENTS: { run: string; steps: string[]; why?: string }[] = 
     { run: 'npm run check', steps: ['lint', 'format'] },
     { run: 'npm run build', steps: ['build'] },
     { run: 'npm test', steps: ['tests'] },
+    { run: 'npm run test:agents', steps: ['tests:agents'] },
 ]
 
 /**

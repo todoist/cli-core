@@ -45,7 +45,8 @@ that needs them (`commander`, `marked`, `marked-terminal-renderer`,
 ├─ README.md              # Public API docs ("What's in it" table + usage)
 ├─ tsconfig.json          # Includes src + tests (type-check, IDE)
 ├─ tsconfig.build.json    # Excludes *.test.ts + test-support/ + __mocks__/ (build/dev)
-├─ vitest.config.ts       # { globals, root: 'src', include: ['**/*.test.ts'] }
+├─ vitest.config.ts       # { globals, root: 'src', include: ['**/*.test.ts'] } (npm test)
+├─ vitest.agents.config.ts # .agents/scripts tests (npm run test:agents)
 ├─ lefthook.yml           # Git hooks: branch guard; pre-commit lint, format, types;
 │                         # pre-push tests
 └─ release.config.js      # semantic-release config
@@ -226,8 +227,11 @@ helpers, not suites.
 
 ## Testing
 
-- **Runner:** vitest. `npm test` (one-shot, including the agent tooling's tests in
-  `.agents/scripts/`), `npm run test:watch`.
+- **Runner:** vitest. `npm test` (one-shot: the package's own tests, which
+  publishing runs, plus the packed-tarball check in
+  `.agents/scripts/package-contents.test.ts`), `npm run test:watch`.
+  `npm run test:agents` runs the agent tooling's tests in `.agents/scripts/`;
+  CI runs them on every pull request.
 - **Location:** colocated `*.test.ts` next to the module under test.
 - **Account suites:** import fixtures + `buildTokenStore` / `buildSingleEntryStore`
   from `testing/accounts.js` and the spy/scaffold helpers from
