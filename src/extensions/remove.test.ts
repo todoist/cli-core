@@ -9,7 +9,7 @@ import { run } from './run.js'
 import { readState, stateFilePath, writeState } from './state.js'
 
 const HAS_GIT = (await run('git', ['--version'])).code === 0
-const OFFICIAL = { host: 'github.com', owner: 'Doist' }
+const OFFICIAL = { host: 'github.com', owner: 'todoist' }
 
 describe('removeExtension', () => {
     let root: string
@@ -43,7 +43,7 @@ describe('removeExtension', () => {
     it('removes a binary install and its state file', async () => {
         await writeFixtureExtension(extensionsDir, 'goals', {
             installedManifest: {
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v1',

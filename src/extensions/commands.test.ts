@@ -45,7 +45,7 @@ describe('registerExtensionGroup', () => {
             configDir: join(root, 'config'),
             hostPath: '/host/dist/index.js',
             reservedNames: () => options.reserved ?? [],
-            officialSource: { host: 'github.com', owner: 'Doist' },
+            officialSource: { host: 'github.com', owner: 'todoist' },
             officialLabel: 'Todoist',
             isAccessible: () => options.accessible ?? false,
             warn: (message) => warnings.push(message),
@@ -117,7 +117,7 @@ describe('registerExtensionGroup', () => {
         it('lines the columns up under their headers', async () => {
             await writeFixtureExtension(extensionsDir, 'goals', {
                 installedManifest: {
-                    owner: 'Doist',
+                    owner: 'todoist',
                     name: 'td-goals',
                     host: 'github.com',
                     tag: 'v0.3.0',
@@ -132,20 +132,20 @@ describe('registerExtensionGroup', () => {
             await run(makeManager(), ['extension', 'list'])
             const [header, ...rows] = lines()
 
-            expect(header).toBe('NAME     SOURCE          VERSION  KIND    OFFICIAL')
+            expect(header).toBe('NAME     SOURCE            VERSION  KIND    OFFICIAL')
             const goals = rows.find((row) => row.startsWith('goals'))
-            expect(goals).toBe('goals    Doist/td-goals  v0.3.0   binary  ✓ Todoist')
+            expect(goals).toBe('goals    todoist/td-goals  v0.3.0   binary  ✓ Todoist')
             // A directory with neither a link, a clone, nor a manifest is a
             // binary install that nothing is known about.
             expect(rows.find((row) => row.startsWith('standup'))).toBe(
-                'standup  —               —        binary',
+                'standup  —                 —        binary',
             )
         })
 
         it('drops the tick in accessible mode but keeps the label', async () => {
             await writeFixtureExtension(extensionsDir, 'goals', {
                 installedManifest: {
-                    owner: 'Doist',
+                    owner: 'todoist',
                     name: 'td-goals',
                     host: 'github.com',
                     tag: 'v0.3.0',
@@ -161,14 +161,14 @@ describe('registerExtensionGroup', () => {
             expect(row).not.toContain('✓')
         })
 
-        it('does not call a non-Doist host official', async () => {
+        it('does not call an extension on another host official', async () => {
             const dir = await writeFixtureExtension(extensionsDir, 'goals', {})
-            await writeFakeGitRepo(dir, 'https://git.example.com/Doist/td-goals.git')
+            await writeFakeGitRepo(dir, 'https://git.example.com/todoist/td-goals.git')
 
             await run(makeManager(), ['extension', 'list', '--json'])
             const [entry] = JSON.parse(lines().join(''))
             expect(entry).toMatchObject({
-                owner: 'Doist',
+                owner: 'todoist',
                 host: 'git.example.com',
                 official: false,
             })
@@ -227,7 +227,7 @@ describe('registerExtensionGroup', () => {
             await writeFakeGitRepo(dir, 'https://github.com/example/td-standup.git')
             await writeFixtureExtension(extensionsDir, 'goals', {
                 installedManifest: {
-                    owner: 'Doist',
+                    owner: 'todoist',
                     name: 'td-goals',
                     host: 'github.com',
                     tag: 'v0.3.0',
@@ -607,7 +607,7 @@ describe('registerExtensionPassThrough', () => {
             configDir: join(root, 'config'),
             hostPath: '/host/dist/index.js',
             reservedNames: () => reserved,
-            officialSource: { host: 'github.com', owner: 'Doist' },
+            officialSource: { host: 'github.com', owner: 'todoist' },
             officialLabel: 'Todoist',
             warn: () => undefined,
             log: () => undefined,

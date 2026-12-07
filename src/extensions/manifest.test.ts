@@ -64,7 +64,7 @@ describe('manifests', () => {
                 join(dir, '.td-manifest.json'),
                 JSON.stringify({
                     manifestVersion: MANIFEST_VERSION + 1,
-                    owner: 'Doist',
+                    owner: 'todoist',
                     name: 'td-goals',
                     host: 'github.com',
                     tag: 'v1',
@@ -81,7 +81,7 @@ describe('manifests', () => {
         it('accepts an install manifest at the version it writes', async () => {
             await writeInstalledManifest(dir, 'td', {
                 manifestVersion: MANIFEST_VERSION,
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v1',
@@ -200,7 +200,7 @@ describe('manifests', () => {
 
     it('round-trips the manifest written at install time', async () => {
         const manifest = {
-            owner: 'Doist',
+            owner: 'todoist',
             name: 'td-goals',
             host: 'github.com',
             tag: 'v1.0.0',
@@ -254,7 +254,7 @@ describe('manifests', () => {
     it('rejects an install manifest that is missing fields upgrades rely on', async () => {
         await writeFile(
             join(dir, '.td-manifest.json'),
-            JSON.stringify({ name: 'td-goals', owner: 'Doist' }),
+            JSON.stringify({ name: 'td-goals', owner: 'todoist' }),
         )
 
         await expect(readInstalledManifest(dir, 'td')).resolves.toBeUndefined()
@@ -264,7 +264,7 @@ describe('manifests', () => {
         await writeFile(
             join(dir, '.td-manifest.json'),
             JSON.stringify({
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 3,

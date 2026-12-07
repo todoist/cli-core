@@ -1,6 +1,6 @@
 # Check: public API
 
-What the Doist CLIs see: everything exported from `src/index.ts` and the subpath barrels (`./auth`, `./commands`, `./extensions`, `./markdown`, `./testing`), its names, signatures, options, error codes and behaviour, plus peer dependencies, the Node engine, the environment extensions receive, and the scaffold templates.
+What the Todoist CLIs see: everything exported from `src/index.ts` and the subpath barrels (`./auth`, `./commands`, `./extensions`, `./markdown`, `./testing`), its names, signatures, options, error codes and behaviour, plus peer dependencies, the Node engine, the environment extensions receive, and the scaffold templates.
 
 ## Report
 

@@ -1,6 +1,6 @@
 # Check: security
 
-Every Doist CLI runs this code with the user's tokens. Apply to changes in `src/` and `templates/`.
+Every Todoist CLI runs this code with the user's tokens. Apply to changes in `src/` and `templates/`.
 
 ## Report
 

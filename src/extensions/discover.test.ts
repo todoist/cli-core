@@ -6,7 +6,7 @@ import { writeFakeGitRepo, writeFixtureExtension } from '../testing/extensions.j
 import { discoverExtensions, findExtension } from './discover.js'
 import { writeState } from './state.js'
 
-const OFFICIAL = { host: 'github.com', owner: 'Doist' }
+const OFFICIAL = { host: 'github.com', owner: 'todoist' }
 
 describe('discoverExtensions', () => {
     let root: string
@@ -49,7 +49,7 @@ describe('discoverExtensions', () => {
     it('reads a binary install from its manifest and marks a first-party source', async () => {
         await writeFixtureExtension(extensionsDir, 'goals', {
             installedManifest: {
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v0.3.0',
@@ -65,7 +65,7 @@ describe('discoverExtensions', () => {
             name: 'goals',
             dirName: 'td-goals',
             kind: 'binary',
-            source: 'Doist/td-goals',
+            source: 'todoist/td-goals',
             official: true,
             description: 'Track quarterly goals',
         })
@@ -73,21 +73,21 @@ describe('discoverExtensions', () => {
 
     it('reads a git install from its remote, and withholds the marker from another host', async () => {
         const dir = await writeFixtureExtension(extensionsDir, 'x')
-        await writeFakeGitRepo(dir, 'https://git.example.com/Doist/td-x')
+        await writeFakeGitRepo(dir, 'https://git.example.com/todoist/td-x')
 
         const [extension] = await discover()
         expect(extension).toMatchObject({
             kind: 'git',
             host: 'git.example.com',
-            owner: 'Doist',
-            source: 'Doist/td-x',
+            owner: 'todoist',
+            source: 'todoist/td-x',
             official: false,
         })
     })
 
     it('marks a git install from the official host and owner', async () => {
         const dir = await writeFixtureExtension(extensionsDir, 'x')
-        await writeFakeGitRepo(dir, 'https://github.com/Doist/td-x.git')
+        await writeFakeGitRepo(dir, 'https://github.com/todoist/td-x.git')
 
         const [extension] = await discover()
         expect(extension.official).toBe(true)
@@ -99,7 +99,7 @@ describe('discoverExtensions', () => {
             const workspace = join(root, 'code')
             await mkdir(workspace, { recursive: true })
             const target = await writeFixtureExtension(workspace, 'scratch')
-            await writeFakeGitRepo(target, 'https://github.com/Doist/td-scratch.git')
+            await writeFakeGitRepo(target, 'https://github.com/todoist/td-scratch.git')
             await symlink(target, join(extensionsDir, 'td-scratch'), 'dir')
 
             const [extension] = await discover()
@@ -132,7 +132,7 @@ describe('discoverExtensions', () => {
         await writeFixtureExtension(extensionsDir, 'goals', {
             files: { '.git': 'gitdir: elsewhere' },
             installedManifest: {
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v1',
@@ -144,7 +144,7 @@ describe('discoverExtensions', () => {
 
         const [extension] = await discover()
         expect(extension.kind).toBe('binary')
-        expect(extension.source).toBe('Doist/td-goals')
+        expect(extension.source).toBe('todoist/td-goals')
     })
 
     it('reports a failure to read the extensions directory rather than hiding it', async () => {
@@ -172,7 +172,7 @@ describe('discoverExtensions', () => {
         await writeFixtureExtension(extensionsDir, 'goals', {
             authoredManifest: { description: 'from the author', requires: { td: '>=9.0.0' } },
             installedManifest: {
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v1',

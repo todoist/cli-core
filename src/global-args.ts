@@ -1,6 +1,6 @@
 /**
  * Centralized, type-safe parsing of well-known global CLI flags shared
- * across the Doist CLIs.
+ * across the Todoist CLIs.
  *
  * Replaces scattered `process.argv.includes()` checks with a single parse
  * that correctly handles grouped short flags (e.g., `-vq`), repeated flags

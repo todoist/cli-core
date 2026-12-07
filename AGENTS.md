@@ -29,7 +29,7 @@ Reviewers, Doistbot included, apply these to every change:
 - [Architecture](.agents/checks/architecture.md): rules lint can't express.
 - [Security](.agents/checks/security.md): tokens, OAuth, the keyring, extensions.
 - [Privacy and secrets](.agents/checks/privacy.md): this repository is public.
-- [Public API](.agents/checks/public-api.md): what the Doist CLIs see.
+- [Public API](.agents/checks/public-api.md): what the Todoist CLIs see.
 - [Evidence](.agents/checks/evidence.md): claims backed by what ran.
 
 ## Build & Run

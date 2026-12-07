@@ -1,7 +1,7 @@
 {
     "name": "@todoist/cli-core",
     "version": "2.1.0",
-    "description": "Shared core utilities for Doist CLI projects",
+    "description": "Shared core utilities for Todoist CLI projects",
     "type": "module",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
@@ -47,9 +47,9 @@
     },
     "keywords": [
         "cli",
-        "doist"
+        "todoist"
     ],
-    "author": "Doist",
+    "author": "Todoist",
     "license": "MIT",
     "repository": {
         "type": "git",

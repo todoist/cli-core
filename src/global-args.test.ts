@@ -222,9 +222,9 @@ describe('createGlobalArgsStore', () => {
         type Extended = GlobalArgs & { user: string | undefined }
         const store = createGlobalArgsStore<Extended>(() => ({
             ...parseGlobalArgs(['--json']),
-            user: 'scott@doist.com',
+            user: 'alice@example.com',
         }))
-        expect(store.get()).toMatchObject({ json: true, user: 'scott@doist.com' })
+        expect(store.get()).toMatchObject({ json: true, user: 'alice@example.com' })
     })
 })
 

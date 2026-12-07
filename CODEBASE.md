@@ -6,7 +6,7 @@
 
 ## What this project is
 
-`@todoist/cli-core` is a **shared TypeScript library** for the Doist CLIs
+`@todoist/cli-core` is a **shared TypeScript library** for the Todoist CLIs
 (`@todoist/cli`, `@todoist/twist-cli`, `@todoist/outline-cli`,
 `@todoist/comms-cli`). It is **not a binary** — it ships reusable building blocks
 (error type, config I/O, output formatters, spinner, OAuth/keyring auth runtime,
