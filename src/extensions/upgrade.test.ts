@@ -28,13 +28,13 @@ beforeEach(() => {
 
 const HAS_GIT = (await run('git', ['--version'])).code === 0
 
-const OFFICIAL = { host: 'github.com', owner: 'Doist' }
+const OFFICIAL = { host: 'github.com', owner: 'todoist' }
 const PLATFORM_SUFFIX = `${process.platform}-${process.arch}`
 const BINARY = Buffer.from('#!/bin/sh\necho new\n')
 
 function manifestFor(tag: string) {
     return {
-        owner: 'Doist',
+        owner: 'todoist',
         name: 'td-goals',
         host: 'github.com',
         tag,

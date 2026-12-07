@@ -1,6 +1,6 @@
 /**
  * Pretty-print a value as JSON with 2-space indentation. Matches the canonical
- * `--json` output style used across the Doist CLIs.
+ * `--json` output style used across the Todoist CLIs.
  *
  * Throws if `value` cannot be serialized (top-level `undefined`, a function,
  * a symbol, or an object whose `toJSON()` returns `undefined`) so the
@@ -19,7 +19,7 @@ export function formatJson(value: unknown): string {
 /**
  * Format an array as newline-delimited JSON (NDJSON): one JSON value per line,
  * separated by `\n`, with no trailing newline. Matches the canonical `--ndjson`
- * output style used across the Doist CLIs.
+ * output style used across the Todoist CLIs.
  *
  * Throws if any item cannot be serialized — surfacing the bad index instead of
  * silently emitting blank lines that would corrupt the output stream.

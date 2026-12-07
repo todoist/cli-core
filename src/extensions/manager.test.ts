@@ -21,7 +21,7 @@ describe('createExtensionManager', () => {
             configDir: join(root, 'config'),
             hostPath: '/host/dist/index.js',
             reservedNames: () => reserved,
-            officialSource: { host: 'github.com', owner: 'Doist' },
+            officialSource: { host: 'github.com', owner: 'todoist' },
             officialLabel: 'Todoist',
             warn: (message) => warnings.push(message),
             log: () => undefined,
@@ -63,7 +63,7 @@ describe('createExtensionManager', () => {
         await writeFixtureExtension(extensionsDir, 'goals')
         const manager = makeManager()
 
-        for (const selector of ['goals', 'td-goals', 'Doist/td-goals']) {
+        for (const selector of ['goals', 'td-goals', 'todoist/td-goals']) {
             await expect(manager.find(selector)).resolves.toMatchObject({ name: 'goals' })
         }
     })
@@ -85,7 +85,7 @@ describe('createExtensionManager', () => {
     it('upgrades an extension once however many names it was given by', async () => {
         await writeFixtureExtension(extensionsDir, 'goals')
 
-        const results = await makeManager().upgrade(['goals', 'td-goals', 'Doist/td-goals'])
+        const results = await makeManager().upgrade(['goals', 'td-goals', 'todoist/td-goals'])
 
         // Two upgrades of one directory at once would write over each other.
         expect(results).toHaveLength(1)
@@ -140,7 +140,7 @@ describe('createExtensionManager', () => {
     it('reports the release tag as the version of a binary install', async () => {
         await writeFixtureExtension(extensionsDir, 'goals', {
             installedManifest: {
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v0.3.0',

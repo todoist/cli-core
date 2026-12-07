@@ -84,7 +84,7 @@ describe('installExtension', () => {
             binName: 'td',
             extensionsDir,
             stateDir,
-            officialSource: { host: 'github.com', owner: 'Doist' },
+            officialSource: { host: 'github.com', owner: 'todoist' },
             client: createGitHubClient(fetchImpl),
             reservedNames: () => reserved,
             secretEnvVars: new Set(),
@@ -109,13 +109,13 @@ describe('installExtension', () => {
     describe('release binaries', () => {
         it('downloads the asset for this platform and records a manifest', async () => {
             const github = stubGitHub()
-            const result = await installExtension('Doist/td-goals', {}, contextFor(github.impl))
+            const result = await installExtension('todoist/td-goals', {}, contextFor(github.impl))
 
             expect(result).toMatchObject({
                 name: 'goals',
                 dirName: 'td-goals',
                 kind: 'binary',
-                source: 'Doist/td-goals',
+                source: 'todoist/td-goals',
                 version: 'v1.0.0',
             })
 
@@ -128,7 +128,7 @@ describe('installExtension', () => {
             )
             expect(manifest).toMatchObject({
                 manifestVersion: 1,
-                owner: 'Doist',
+                owner: 'todoist',
                 name: 'td-goals',
                 host: 'github.com',
                 tag: 'v1.0.0',
@@ -140,7 +140,7 @@ describe('installExtension', () => {
 
         it("copies the author's description and requires into the manifest", async () => {
             const github = stubGitHub()
-            await installExtension('Doist/td-goals', {}, contextFor(github.impl))
+            await installExtension('todoist/td-goals', {}, contextFor(github.impl))
 
             const manifest = JSON.parse(
                 await readFile(join(extensionsDir, 'td-goals', '.td-manifest.json'), 'utf8'),
@@ -158,7 +158,7 @@ describe('installExtension', () => {
             })
 
             await expect(
-                installExtension('Doist/td-goals', {}, contextFor(github.impl)),
+                installExtension('todoist/td-goals', {}, contextFor(github.impl)),
             ).resolves.toMatchObject({ kind: 'binary' })
 
             expect(warnings.some((warning) => warning.includes('format newer than'))).toBe(true)
@@ -172,7 +172,7 @@ describe('installExtension', () => {
         it('installs without a manifest when the repository ships none', async () => {
             const github = stubGitHub({ authoredManifest: null })
             await expect(
-                installExtension('Doist/td-goals', {}, contextFor(github.impl)),
+                installExtension('todoist/td-goals', {}, contextFor(github.impl)),
             ).resolves.toMatchObject({ kind: 'binary' })
         })
 
@@ -180,7 +180,7 @@ describe('installExtension', () => {
             const github = stubGitHub({ checksums: `${'0'.repeat(64)}  ${ASSET_NAME}\n` })
 
             await expect(
-                installExtension('Doist/td-goals', {}, contextFor(github.impl)),
+                installExtension('todoist/td-goals', {}, contextFor(github.impl)),
             ).rejects.toMatchObject({ code: 'EXTENSION_CHECKSUM_MISMATCH' })
 
             await expect(stat(join(extensionsDir, 'td-goals'))).rejects.toThrow()
@@ -188,7 +188,7 @@ describe('installExtension', () => {
 
         it('warns, but installs, when the release publishes no checksums', async () => {
             const github = stubGitHub({ checksums: null })
-            await installExtension('Doist/td-goals', {}, contextFor(github.impl))
+            await installExtension('todoist/td-goals', {}, contextFor(github.impl))
 
             expect(warnings.some((warning) => warning.includes('publishes no checksums'))).toBe(
                 true,
@@ -198,7 +198,7 @@ describe('installExtension', () => {
         it('resolves --pin against the tagged release rather than the latest one', async () => {
             const github = stubGitHub({ tag: 'v0.9.0', tags: ['v0.9.0', 'v1.0.0'] })
             const result = await installExtension(
-                'Doist/td-goals',
+                'todoist/td-goals',
                 { pin: 'v0.9.0' },
                 contextFor(github.impl),
             )
@@ -226,7 +226,7 @@ describe('installExtension', () => {
                 throw new Error('network disabled in this test')
             }) as never)
 
-            await expect(installExtension('Doist/td-goals', {}, context)).rejects.toThrow()
+            await expect(installExtension('todoist/td-goals', {}, context)).rejects.toThrow()
 
             expect(order).toEqual(['warn: ' + context.trustWarning, 'fetch'])
         })
@@ -237,7 +237,7 @@ describe('installExtension', () => {
             const github = stubGitHub()
 
             await expect(
-                installExtension('Doist/td-task', {}, contextFor(github.impl, ['task'])),
+                installExtension('todoist/td-task', {}, contextFor(github.impl, ['task'])),
             ).rejects.toMatchObject({ code: 'EXTENSION_NAME_RESERVED' })
 
             expect(github.calls).toEqual([])
@@ -247,7 +247,7 @@ describe('installExtension', () => {
             const github = stubGitHub()
 
             await expect(
-                installExtension('Doist/goals', {}, contextFor(github.impl)),
+                installExtension('todoist/goals', {}, contextFor(github.impl)),
             ).rejects.toMatchObject({ code: 'EXTENSION_NAME_INVALID' })
         })
 
@@ -257,11 +257,11 @@ describe('installExtension', () => {
             const github = stubGitHub()
 
             await expect(
-                installExtension('Doist/td-goals', {}, contextFor(github.impl)),
+                installExtension('todoist/td-goals', {}, contextFor(github.impl)),
             ).rejects.toMatchObject({ code: 'EXTENSION_ALREADY_INSTALLED' })
 
             await expect(
-                installExtension('Doist/td-goals', { force: true }, contextFor(github.impl)),
+                installExtension('todoist/td-goals', { force: true }, contextFor(github.impl)),
             ).resolves.toMatchObject({ kind: 'binary' })
 
             // The fixture really is gone, not merely reported as replaced.
@@ -281,7 +281,7 @@ describe('installExtension', () => {
             await writeFile(stateDir, 'not a directory')
 
             await expect(
-                installExtension('Doist/td-goals', { force: true }, context),
+                installExtension('todoist/td-goals', { force: true }, context),
             ).rejects.toThrow()
 
             const manifest = JSON.parse(
@@ -365,7 +365,7 @@ describe('installExtension', () => {
 
     describe.skipIf(!HAS_GIT)('git clones', () => {
         async function makeRepo(name: string): Promise<string> {
-            const repo = join(root, 'origin', 'Doist', name)
+            const repo = join(root, 'origin', 'todoist', name)
             await mkdir(repo, { recursive: true })
             await writeFile(join(repo, name), '#!/bin/sh\necho hi\n', { mode: 0o755 })
             await run('git', ['init', '--quiet', '--initial-branch=main'], { cwd: repo })
@@ -399,7 +399,7 @@ describe('installExtension', () => {
         })
 
         it('refuses a repository whose entry point is not executable', async () => {
-            const repo = join(root, 'origin', 'Doist', 'td-unexecutable')
+            const repo = join(root, 'origin', 'todoist', 'td-unexecutable')
             await mkdir(repo, { recursive: true })
             await writeFile(join(repo, 'td-unexecutable'), '#!/bin/sh\necho hi\n', { mode: 0o644 })
             await run('git', ['init', '--quiet', '--initial-branch=main'], { cwd: repo })
@@ -427,7 +427,7 @@ describe('installExtension', () => {
         })
 
         it('refuses a repository with no executable at its root, leaving nothing behind', async () => {
-            const repo = join(root, 'origin', 'Doist', 'td-empty')
+            const repo = join(root, 'origin', 'todoist', 'td-empty')
             await mkdir(repo, { recursive: true })
             await writeFile(join(repo, 'README.md'), 'nothing here')
             await run('git', ['init', '--quiet', '--initial-branch=main'], { cwd: repo })

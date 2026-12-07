@@ -1,6 +1,6 @@
 # cli-core
 
-Shared core utilities for the Doist CLIs (`@todoist/cli`, `@todoist/twist-cli`, `@todoist/outline-cli`, `@todoist/comms-cli`). TypeScript, ESM-only, Node ≥ 24.
+Shared core utilities for the Todoist CLIs (`@todoist/cli`, `@todoist/twist-cli`, `@todoist/outline-cli`, `@todoist/comms-cli`). TypeScript, ESM-only, Node ≥ 24.
 
 ## Definition of done
 
@@ -29,7 +29,7 @@ Reviewers, Doistbot included, apply these to every change:
 - [Architecture](.agents/checks/architecture.md): rules lint can't express.
 - [Security](.agents/checks/security.md): tokens, OAuth, the keyring, extensions.
 - [Privacy and secrets](.agents/checks/privacy.md): this repository is public.
-- [Public API](.agents/checks/public-api.md): what the Doist CLIs see.
+- [Public API](.agents/checks/public-api.md): what the Todoist CLIs see.
 - [Evidence](.agents/checks/evidence.md): claims backed by what ran.
 
 ## Build & Run

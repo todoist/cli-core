@@ -27,7 +27,7 @@ describe('naming', () => {
     it('accepts a bare name, a prefixed name or an owner-qualified name', () => {
         expect(normalizeSelector('td', 'goals')).toBe('goals')
         expect(normalizeSelector('td', 'td-goals')).toBe('goals')
-        expect(normalizeSelector('td', 'Doist/td-goals')).toBe('goals')
+        expect(normalizeSelector('td', 'todoist/td-goals')).toBe('goals')
     })
 
     it.each(['td-goals', 'td-weekly-review', 'td-g2'])('accepts %s', (name) => {
@@ -41,8 +41,8 @@ describe('naming', () => {
 
 describe('parseRepoRef', () => {
     it.each([
-        ['https://github.com/Doist/td-goals.git', 'github.com', 'Doist', 'td-goals'],
-        ['https://git.example.com/Doist/td-goals', 'git.example.com', 'Doist', 'td-goals'],
+        ['https://github.com/todoist/td-goals.git', 'github.com', 'todoist', 'td-goals'],
+        ['https://git.example.com/todoist/td-goals', 'git.example.com', 'todoist', 'td-goals'],
         ['git@github.com:example/td-standup.git', 'github.com', 'example', 'td-standup'],
     ])('parses %s', (url, host, owner, repo) => {
         expect(parseRepoRef(url)).toEqual({ host, owner, repo })
@@ -55,12 +55,12 @@ describe('parseRepoRef', () => {
 
 describe('parseSource', () => {
     it('treats owner/repo as GitHub', () => {
-        expect(parseSource('Doist/td-goals')).toEqual({
+        expect(parseSource('todoist/td-goals')).toEqual({
             type: 'git',
             host: 'github.com',
-            owner: 'Doist',
+            owner: 'todoist',
             repo: 'td-goals',
-            url: 'https://github.com/Doist/td-goals.git',
+            url: 'https://github.com/todoist/td-goals.git',
             isGitHub: true,
         })
     })
@@ -78,33 +78,33 @@ describe('parseSource', () => {
     })
 
     it('marks a non-GitHub host so the API is never used for it', () => {
-        expect(parseSource('https://git.example.com/Doist/td-x')).toEqual({
+        expect(parseSource('https://git.example.com/todoist/td-x')).toEqual({
             type: 'git',
             host: 'git.example.com',
-            owner: 'Doist',
+            owner: 'todoist',
             repo: 'td-x',
-            url: 'https://git.example.com/Doist/td-x',
+            url: 'https://git.example.com/todoist/td-x',
             isGitHub: false,
         })
     })
 
     it('parses scp-style git remotes', () => {
-        expect(parseSource('git@github.com:Doist/td-goals.git')).toEqual({
+        expect(parseSource('git@github.com:todoist/td-goals.git')).toEqual({
             type: 'git',
             host: 'github.com',
-            owner: 'Doist',
+            owner: 'todoist',
             repo: 'td-goals',
-            url: 'git@github.com:Doist/td-goals.git',
+            url: 'git@github.com:todoist/td-goals.git',
             isGitHub: true,
         })
     })
 
     it('recognises the host however it was capitalised', () => {
-        expect(parseSource('git@GitHub.com:Doist/td-goals.git')).toMatchObject({
+        expect(parseSource('git@GitHub.com:todoist/td-goals.git')).toMatchObject({
             host: 'github.com',
             isGitHub: true,
         })
-        expect(parseRepoRef('https://GITHUB.com/Doist/td-goals')?.host).toBe('github.com')
+        expect(parseRepoRef('https://GITHUB.com/todoist/td-goals')?.host).toBe('github.com')
     })
 
     it.each([

@@ -129,7 +129,7 @@ describe('fetchRepoFile', () => {
         // The request carries the user's GitHub token, so a path that escapes
         // /contents/ would read from a repository they never asked about.
         await expect(
-            client.fetchRepoFile('Doist', 'td-goals', '../../../other/repo/contents/secret'),
+            client.fetchRepoFile('todoist', 'td-goals', '../../../other/repo/contents/secret'),
         ).rejects.toThrow(/not a valid path/)
         expect(calls).toEqual([])
     })
@@ -137,10 +137,10 @@ describe('fetchRepoFile', () => {
     it('encodes each segment of a legitimate path', async () => {
         const { client, calls } = clientFor({})
 
-        await client.fetchRepoFile('Doist', 'td-goals', 'dir/td extension.json', 'v1.0.0')
+        await client.fetchRepoFile('todoist', 'td-goals', 'dir/td extension.json', 'v1.0.0')
 
         expect(calls[0]).toBe(
-            'https://api.github.com/repos/Doist/td-goals/contents/dir/td%20extension.json?ref=v1.0.0',
+            'https://api.github.com/repos/todoist/td-goals/contents/dir/td%20extension.json?ref=v1.0.0',
         )
     })
 })

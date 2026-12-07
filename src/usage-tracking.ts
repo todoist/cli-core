@@ -1,7 +1,7 @@
 /**
- * Request headers that let Doist backends attribute API traffic to a CLI.
+ * Request headers that let Todoist backends attribute API traffic to a CLI.
  *
- * Every Doist CLI sends the same set, so backend logs can tell CLI traffic
+ * Every Todoist CLI sends the same set, so backend logs can tell CLI traffic
  * apart, see which version and OS it came from, pick out one request, group
  * the requests of one CLI run, and name the command that made them. No
  * identifying data is sent: the request and session IDs are random UUIDs, and
@@ -10,7 +10,7 @@
  * names the AI coding agent running the CLI, or `none`, so a backend can tell
  * agent use from a person at a terminal.
  *
- * `request-id` is separate from the `X-Request-Id` the Doist SDKs send on some
+ * `request-id` is separate from the `X-Request-Id` the Todoist SDKs send on some
  * writes. That one is an idempotency key the caller controls, so it is absent
  * on most requests and must not be reused for tracing.
  */

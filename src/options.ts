@@ -1,10 +1,10 @@
 import { CliError } from './errors.js'
 import { formatJson, formatNdjson } from './json.js'
 
-/** Canonical output modes shared by Doist CLIs. */
+/** Canonical output modes shared by Todoist CLIs. */
 export const OUTPUT_MODES = ['human', 'json', 'ndjson', 'ids-only'] as const
 
-/** A canonical output mode shared by Doist CLIs. */
+/** A canonical output mode shared by Todoist CLIs. */
 export type OutputMode = (typeof OUTPUT_MODES)[number]
 
 /**

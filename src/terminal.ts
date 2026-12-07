@@ -1,5 +1,5 @@
 /**
- * Terminal-environment detection helpers shared across the Doist CLIs.
+ * Terminal-environment detection helpers shared across the Todoist CLIs.
  *
  * These primitives read globals (`process.stdout.isTTY`, `process.env.CI`)
  * directly so callers can compose them. CLI-specific fan-out — opt-out env
