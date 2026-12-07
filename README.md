@@ -1,6 +1,6 @@
 # @todoist/cli-core
 
-Shared core utilities for Doist CLI projects ([todoist-cli](https://github.com/todoist/todoist-cli), [twist-cli](https://github.com/todoist/twist-cli), [outline-cli](https://github.com/todoist/outline-cli), [comms-cli](https://github.com/todoist/comms-cli)).
+Shared core utilities for Todoist CLI projects ([todoist-cli](https://github.com/todoist/todoist-cli), [twist-cli](https://github.com/todoist/twist-cli), [outline-cli](https://github.com/todoist/outline-cli), [comms-cli](https://github.com/todoist/comms-cli)).
 
 TypeScript, ESM-only, Node ≥ 24, npm ≥ 11.
 
