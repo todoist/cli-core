@@ -79,7 +79,7 @@
         "@types/node": "26.6.12",
         "commander": "15.1.0",
         "conventional-changelog-conventionalcommits": "9.3.1",
-        "lefthook": "2.3.2",
+        "lefthook": "2.3.3",
         "marked": "18.4.1",
         "marked-terminal-renderer": "2.2.0",
         "oauth4webapi": "3.8.9",
