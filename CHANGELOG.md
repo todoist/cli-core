@@ -1,3 +1,9 @@
+## [2.1.1](https://github.com/todoist/cli-core/compare/v2.1.0...v2.1.1) (2026-12-22)
+
+### Bug Fixes
+
+* **deps:** update dependency @napi-rs/keyring to v2.1.3 ([#211](https://github.com/todoist/cli-core/issues/211)) ([2e0091b](https://github.com/todoist/cli-core/commit/2e0091b31fbded3802429bc030d609bc92421ad8))
+
 ## [2.1.0](https://github.com/todoist/cli-core/compare/v2.0.3...v2.1.0) (2026-12-03)
 
 ### Features
